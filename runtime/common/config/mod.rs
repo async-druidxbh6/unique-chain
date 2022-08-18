@@ -21,3 +21,6 @@ pub mod parachain;
 pub mod sponsoring;
 pub mod substrate;
 pub mod xcm;
+
+#[cfg(feature = "test-pallets")]
+pub mod test_pallets;
