@@ -93,7 +93,7 @@ WORKDIR /unique_parachain
 
 RUN git clone -b $CUMULUS_BUILD_BRANCH --depth 1 https://github.com/paritytech/cumulus.git && \
     cd cumulus && \
-    cargo build --release --locked -p polkadot-parachain
+    cargo build --release
 
 # ===== BUILD CHAINQL =====
 FROM rust-builder as builder-chainql
