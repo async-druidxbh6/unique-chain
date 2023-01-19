@@ -1,13 +1,23 @@
 #!/bin/bash
 
-export BRANCH=feature/xcm-local-stand
+#export BRANCH=$1
 
-echo "BRANCH="$BRANCH
+echo -n "Set the branch for clone unique-chain: "
+read BRANCH
+
+if [ -z ${BRANCH} ]; then
+    echo "Ветка для клонирования не задана"
+    exit
+else
+    export BRANCH=$BRANCH
+    echo "BRANCH="$BRANCH
+fi
 
 pip install j2cli
 
 # CHAIN=quartz
 # export $CHAIN
+
 export PATH="$PATH:$HOME/.local/bin"
 
 for i in `cat .env`; do export $i; done
