@@ -38,8 +38,6 @@ FROM rust-builder as builder-unique-target
 
 ARG PROFILE=release
 ARG NETWORK
-ARG BRANCH
-ARG REPO_URL
 
 COPY . /unique_parachain
 WORKDIR /unique_parachain
