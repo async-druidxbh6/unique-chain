@@ -262,6 +262,16 @@ jobs:
         env:
           RPC_URL: ${{ env.RELAY_UNIQUE_HTTP_URL }}
 
+      - name: Parallel Test Report
+        uses: phoenix-actions/test-reporting@v15
+        id: parallel-report
+        if: success() || failure()
+        with:
+          name: Main Parallel Tests ${{ matrix.network }}
+          path: js-packages/tests/mochawesome-report/test-parallel-*.json
+          reporter: mochawesome-json
+          fail-on-error: 'false'
+
       - name: Run Sequential tests after upgrade
         working-directory: js-packages/tests
         if: ${{ !cancelled() && steps.alive3.outcome == 'success' }}
@@ -270,6 +280,16 @@ jobs:
           NOW=$(date +%s) && yarn testSequential --reporter mochawesome --reporter-options reportFilename=test-sequential-${NOW}
         env:
           RPC_URL: ${{ env.RELAY_UNIQUE_HTTP_URL }}
+
+      - name: Sequential Tests Report
+        uses: phoenix-actions/test-reporting@v15
+        id: sequential-report
+        if: success() || failure()
+        with:
+          name: Main Sequential Tests ${{ matrix.network }}
+          path: js-packages/tests/mochawesome-report/test-sequential-*.json
+          reporter: mochawesome-json
+          fail-on-error: 'false'
 
       - name: Remove all containers
         if: always()                   # run this step always
